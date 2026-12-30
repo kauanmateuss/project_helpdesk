@@ -21,4 +21,5 @@ RUN groupadd --gid "$DEV_GID" developer \
     && install -d -o developer -g developer /app /app/vendor /app/node_modules
 
 WORKDIR /app
+RUN printf 'upload_max_filesize=10M\npost_max_size=52M\n' > /usr/local/etc/php/conf.d/ticket-uploads.ini
 USER developer
