@@ -1,9 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router';
-import HomeView from '../views/HomeView.vue';
+import ExamplePage from '../../features/examples/pages/ExamplePage.vue';
 
 export default createRouter({
     history: createWebHistory('/vue'),
     routes: [
-        { path: '/', name: 'home', component: HomeView },
+        { path: '/', name: 'home', component: ExamplePage },
     ],
 });
