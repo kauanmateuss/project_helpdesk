@@ -9,14 +9,7 @@ use Illuminate\Support\Facades\Route;
 // Rotas publicas
 Route::get('/', [HomeController::class, 'index'])->name('welcome');
 Route::get('/sobre', [HomeController::class, 'sobre'])->name('sobre');
-
-// Route::get('/', function () {
-//     return view('welcome');
-// });
-
-// Route::get('/dashboard', function () {
-//     return view('dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
+Route::view('/vue', 'vue')->name('vue');
 
 // Rotas autenticadas
 Route::middleware(['auth', 'verified'])->group(function () {
