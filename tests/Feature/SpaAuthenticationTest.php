@@ -6,11 +6,23 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use PHPUnit\Framework\Attributes\TestWith;
 use Tests\TestCase;
 
 class SpaAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
+
+    #[TestWith(['GET', '/api/v1/tickets'])]
+    #[TestWith(['POST', '/api/v1/tickets'])]
+    #[TestWith(['GET', '/api/v1/tickets/1'])]
+    #[TestWith(['PUT', '/api/v1/tickets/1'])]
+    #[TestWith(['PATCH', '/api/v1/tickets/1'])]
+    #[TestWith(['DELETE', '/api/v1/tickets/1'])]
+    public function test_ticket_routes_return_401_for_guests(string $method, string $path): void
+    {
+        $this->json($method, $path)->assertUnauthorized();
+    }
 
     public function test_registration_stores_preferences_and_starts_a_client_session(): void
     {
