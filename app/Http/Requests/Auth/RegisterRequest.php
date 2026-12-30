@@ -25,7 +25,7 @@ class RegisterRequest extends FormRequest
             'last_name' => ['required', 'string', 'max:127'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')],
             'department' => ['required', Rule::in(self::DEPARTMENTS)],
-            'password' => ['required', 'string', 'confirmed', Password::min(8)->mixedCase()->numbers()->symbols()],
+            'password' => ['required', 'string', 'regex:/\A[^\x00]{1,72}\z/', 'confirmed', Password::min(8)->mixedCase()->numbers()->symbols()],
             'terms' => ['accepted'],
             'email_updates' => ['sometimes', 'boolean'],
         ];
@@ -39,6 +39,11 @@ class RegisterRequest extends FormRequest
             'email.email' => 'Informe um e-mail válido.',
             'email.unique' => 'Este e-mail já está cadastrado.',
             'department.in' => 'Selecione um departamento da lista.',
+            'password.regex' => 'Use no máximo 72 bytes na senha e evite caracteres nulos.',
+            'password.min' => 'Use pelo menos 8 caracteres na senha.',
+            'password.mixed' => 'Inclua uma letra maiúscula e uma minúscula.',
+            'password.numbers' => 'Inclua um número na senha.',
+            'password.symbols' => 'Inclua um símbolo na senha.',
             'password.confirmed' => 'As senhas devem ser iguais.',
             'terms.accepted' => 'Aceite os termos para criar sua conta.',
         ];

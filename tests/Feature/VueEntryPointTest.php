@@ -10,9 +10,9 @@ class VueEntryPointTest extends TestCase
     {
         $this->withoutVite();
 
-        $response = $this->get('/');
-
-        $response->assertOk()
-            ->assertSee('<div id="app"></div>', false);
+        foreach (['/', '/login', '/register'] as $path) {
+            $this->get($path)->assertOk()
+                ->assertSee('<div id="app"></div>', false);
+        }
     }
 }

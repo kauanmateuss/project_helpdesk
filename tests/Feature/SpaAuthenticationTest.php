@@ -42,6 +42,15 @@ class SpaAuthenticationTest extends TestCase
         $this->assertGuest();
     }
 
+    public function test_registration_rejects_passwords_exceeding_the_bcrypt_byte_limit(): void
+    {
+        $password = str_repeat('á', 36).'A1!';
+        $this->postJson('/api/v1/register', [
+            'password' => $password, 'password_confirmation' => $password,
+        ])->assertUnprocessable()->assertJsonValidationErrors('password');
+        $this->assertGuest();
+    }
+
     public function test_users_can_sign_in_remember_the_session_and_log_out(): void
     {
         $user = User::factory()->create();
