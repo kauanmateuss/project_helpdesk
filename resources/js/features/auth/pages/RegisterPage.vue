@@ -11,7 +11,7 @@ const form = reactive({ first_name: '', last_name: '', email: '', department: ''
 const strength = computed(() => [form.password.length >= 8, /\p{Lu}/u.test(form.password), /\p{Ll}/u.test(form.password), /\p{N}/u.test(form.password), /[\p{P}\p{S}\p{Z}]/u.test(form.password)].filter(Boolean).length);
 
 async function register() {
-    if (await submit('register', form)) await router.replace({ name: 'account' });
+    if (await submit('register', form)) await router.replace({ name: 'dashboard' });
 }
 </script>
 

@@ -10,7 +10,7 @@ const form = reactive({ email: '', password: '', remember: false });
 const { submit, pending, errors, message } = useAuthRequest();
 
 async function login() {
-    if (await submit('login', form)) await router.replace({ name: 'account' });
+    if (await submit('login', form)) await router.replace({ name: 'dashboard' });
 }
 </script>
 
