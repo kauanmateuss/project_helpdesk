@@ -35,6 +35,7 @@ class TicketWorkflowTest extends TestCase
         $this->patchJson($url, ['status' => 'resolvido'])->assertOk();
         $this->getJson($url)->assertOk()->assertJsonPath('data.title', 'Monitor principal')
             ->assertJsonPath('data.comments.0.body', 'Troquei o cabo.');
+        $this->getJson('/api/v1/dashboard')->assertJsonPath('within_sla', 1)->assertJsonPath('resolved_today', 1);
         $this->patchJson($url, ['status' => 'aberto'])->assertOk()->assertJsonPath('data.resolved_at', null);
         $this->deleteJson($url)->assertNoContent();
         $this->assertDatabaseEmpty('comments');
@@ -49,6 +50,7 @@ class TicketWorkflowTest extends TestCase
         $url = '/api/v1/tickets/'.$other->id;
 
         $this->getJson('/api/v1/tickets')->assertJsonCount(0, 'data');
+        $this->getJson('/api/v1/dashboard')->assertJsonPath('total', 0)->assertJsonCount(0, 'recent');
         $this->getJson($url)->assertNotFound();
         $this->patchJson($url, ['title' => 'Alheio'])->assertNotFound();
         $this->postJson($url.'/comments', ['body' => 'Teste'])->assertNotFound();
@@ -66,8 +68,10 @@ class TicketWorkflowTest extends TestCase
         $admin = User::factory()->create(['role' => UserRole::Admin]);
         $url = '/api/v1/tickets/'.$ticket->id;
 
+        $this->actingAs($admin)->getJson('/api/v1/dashboard')->assertJsonPath('total', 2);
         $this->patchJson($url, ['assigned_to' => $agent->id])->assertOk();
         $this->actingAs($owner)->patchJson($url, ['assigned_to' => null])->assertJsonValidationErrors('assigned_to');
+        $this->actingAs($agent)->getJson('/api/v1/dashboard')->assertJsonPath('assigned', 1)->assertJsonPath('total', 1);
         $this->getJson($url)->assertOk()->assertJsonPath('data.assignee.name', $agent->name);
         $this->deleteJson($url)->assertForbidden();
         $this->actingAs($admin)->patchJson($url, ['assigned_to' => null])->assertOk();
@@ -95,5 +99,6 @@ class TicketWorkflowTest extends TestCase
         $this->actingAs($owner)->getJson('/api/v1/tickets?page=2')->assertJsonCount(3, 'data');
         $this->getJson('/api/v1/tickets?search=monitor&status=aguardando&department=Tecnologia&priority=alta')
             ->assertOk()->assertJsonCount(1, 'data')->assertJsonPath('data.0.id', $ticket->id);
+        $this->getJson('/api/v1/dashboard')->assertJsonPath('total', 13)->assertJsonCount(5, 'recent');
     }
 }

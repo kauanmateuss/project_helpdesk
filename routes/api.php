@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\RegistrationController;
 use App\Http\Controllers\Auth\SessionController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TicketAttachmentController;
 use App\Http\Controllers\TicketCommentController;
 use App\Http\Controllers\TicketController;
@@ -15,6 +16,7 @@ Route::prefix('v1')->middleware('web')->group(function (): void {
 
     Route::middleware('auth')->group(function (): void {
         Route::post('/logout', [SessionController::class, 'destroy']);
+        Route::get('dashboard', DashboardController::class);
         Route::get('tickets/{ticket}/attachments/{file}', TicketAttachmentController::class)
             ->whereNumber('ticket')->name('tickets.attachments.download');
         Route::post('tickets/{ticket}/comments', [TicketCommentController::class, 'store'])->whereNumber('ticket');
