@@ -27,3 +27,16 @@ Homestead.yaml
 Thumbs.db
 melhorias.md
 roadmap.md
+
+# AI assistants
+AGENTS.md
+CLAUDE.md
+.claude/
+.cursor/
+.copilot/
+.windsurf/
+.amp/
+.mcp.json
+.mcp/
+boost.json
+opencode.json
